@@ -28,6 +28,7 @@ print("=" * 70)
 
 #parse date to datetime
 df["date"] = pd.to_datetime(df["date"])
+print(df.dtypes)
 
 print("Parsing successfully done!")
 print(df.dtypes)
@@ -50,8 +51,8 @@ print(df.duplicated().sum())
 print("=" * 70)
 
 #validate NAV > 0.
-print((df["nav"]<= 0 ).sum())
-df["nav"] = df["nav"]>0 # esme hum c++ ki trh nav ki values ko set krr rhe hai.. nav > 0 set kr rhe hee taki update hojaye
+print("NAV <= 0 :", (df["nav"] <= 0).sum())
+print("All NAV Positive :", (df["nav"] > 0).all()) # esme hum c++ ki trh nav ki values ko set krr rhe hai.. nav > 0 set kr rhe hee taki update hojaye
 
 print((df["nav"] > 0).sum())# no of nav values >0
 print("=" * 70)

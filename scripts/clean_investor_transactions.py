@@ -38,9 +38,8 @@ print("=" * 80)
 #validate amount > 0
 print((df["amount_inr"] <= 0).sum())
 
-df["amount_inr"] = df["amount_inr"] > 0
-print("After validation : \namount > 0 is : ")
-print((df["amount_inr"] > 0).sum())
+print("Amount <= 0 :", (df["amount_inr"] <= 0).sum())
+print("All Amounts Positive :", (df["amount_inr"] > 0).all())
 print("=" * 80)
 
 #check KYC status enum values
